@@ -24,8 +24,8 @@ const scrollsInside = (node, stop, delta) => {
   return false;
 };
 
-export const ScrollStackItem = ({ children, itemClassName = '', style }) => (
-  <div className={`scroll-stack-card ${itemClassName}`.trim()} style={style}>
+export const ScrollStackItem = ({ children, itemClassName = '', style, flatTransform = false }) => (
+  <div className={`scroll-stack-card ${itemClassName}`.trim()} style={style} data-flat-transform={flatTransform || undefined}>
     {children}
     <span className="scroll-stack-card__shade" aria-hidden="true" />
   </div>
@@ -176,7 +176,9 @@ const ScrollStack = ({
         const transform =
           depth < 0.0005
             ? ''
-            : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            : card.dataset.flatTransform && tilt === 0 && turn === 0
+              ? `scale(${scale.toFixed(4)})`
+              : `perspective(1200px) rotateX(${tilt.toFixed(2)}deg) rotate(${turn.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
         write(`transform${i}`, transform, value => {
           card.style.transform = value;
         });

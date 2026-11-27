@@ -1,0 +1,194 @@
+/* Product-only tokens. Source: supplied real UI PNGs; extracted colors are in QA. */
+:is(.canvas .product-stage,.demo-page,.canvas .platform-preview){--real-shell:#f1f4f7;--real-raised:#f8fafb;--real-chat:#eff3f6;--real-border:#e4eaef;--real-action:#2a3e38;--real-selected:#e4eee9;--real-ink:var(--prisma-ui-ink);--real-muted:var(--prisma-ui-muted);--real-hairline:1px solid var(--real-border)}
+.canvas .product-stage :is(.flow-panel,.inbox-panel,.operation-panel){--prisma-ui-surface:var(--real-shell);--prisma-ui-ink:var(--real-ink);--prisma-ui-muted:var(--real-muted);--prisma-ui-line:var(--real-border);--prisma-ui-border:var(--real-border);--line:var(--real-border);background:var(--real-shell);color:var(--real-ink);border-color:var(--real-border);--mobile-plate-edge:var(--real-border)}
+.canvas .product-stage :is(.flow-panel,.operation-panel) .panel-top,.canvas .product-stage .inbox-panel .panel-top{background:var(--real-raised);color:var(--real-ink);border-bottom:var(--real-hairline)}
+.canvas .product-stage .panel-top .workspace{color:var(--real-muted)}
+.real-panel-caption{font-size:8px;color:var(--real-muted)}
+.canvas .product-stage .flow-panel:after,.canvas .product-stage .operation-panel:after{background:none}
+.canvas .product-stage .real-dashboard-body{height:396px;display:flex;flex-direction:column;gap:0;padding:18px}
+.canvas .product-stage .real-dashboard-body h2{margin:0 0 6px;font-size:17px;font-weight:500}
+.canvas .product-stage .real-dashboard-body .live{color:var(--real-muted);font-size:9px}
+.canvas .product-stage .real-dashboard-body .live:before{display:none}
+.canvas .product-stage .real-dashboard-flow{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;position:relative}
+.real-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.canvas .product-stage .real-kpi.node{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px 9px;background:var(--real-raised);border:var(--real-hairline);border-radius:12px;box-shadow:0 4px 8px -6px #142b4026;min-width:0;font-size:9px;color:var(--real-muted)}
+.real-kpi strong{display:block;color:var(--real-ink);font-size:26px;font-weight:500;line-height:1.2;margin-top:8px;letter-spacing:-.05em}
+.canvas .product-stage .real-kpi.node small{color:var(--real-muted);font-size:8px;margin-top:5px}
+.real-kpi>i{height:2px;background:var(--real-action);border-radius:2px}
+.real-conversation-chart{margin:0;padding:13px 12px 8px;border:var(--real-hairline);background:var(--real-raised);border-radius:12px}
+.real-conversation-chart figcaption{font-size:10px;font-weight:500}
+.real-chart-plot{height:80px;display:flex;align-items:stretch;gap:13px;margin-top:10px;position:relative;background:repeating-linear-gradient(0deg,transparent 0,transparent 25px,var(--real-border) 26px,transparent 27px)}
+.real-chart-column{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:stretch;position:relative;min-width:0;padding-bottom:18px}
+.real-chart-column>small{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:8px;color:var(--real-muted)}
+.real-chart-bar{position:relative;display:block;background:var(--real-action);opacity:.55;border-radius:3px 3px 0 0;min-height:2px}
+.real-chart-value{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-size:8px;line-height:1;color:var(--real-ink);font-variant-numeric:tabular-nums}
+.real-chart-tip{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--real-action);color:#fff;white-space:nowrap;padding:4px 6px;border-radius:4px;font-size:8px;opacity:0;pointer-events:none}
+.real-chart-bar:is(:hover,:focus-visible){opacity:1}.real-chart-bar:is(:hover,:focus-visible) .real-chart-tip{opacity:1}
+.canvas .product-stage .real-chart-rule.connector{position:absolute;inset:0 0 auto;height:1px;border:0;margin:0;background:var(--real-border)}
+.canvas .product-stage .real-chart-tick.mobile-flow-bridge{position:absolute;left:0;bottom:18px;height:4px;border-left:1px solid var(--real-border)}
+.canvas .product-stage .real-dashboard-context.connector.branch{height:auto;min-height:0;margin:0;border:0;display:flex;align-items:center;justify-content:space-between;color:var(--real-muted)}
+.canvas .product-stage .real-dashboard-context.branch span{font-size:9px;line-height:1.5;padding:0;color:var(--real-muted)}
+.canvas .product-stage .real-dashboard-body .panel-note{margin-top:auto;font-size:9px;color:var(--real-muted)}
+/* Inbox: the module rail, segmented filters, pale selection and green outgoing. */
+.canvas .product-stage .real-inbox-grid{grid-template-columns:36px 31% minmax(0,1fr)}
+.real-app-rail{display:flex;flex-direction:column;align-items:center;gap:23px;padding:20px 0;border-right:var(--real-hairline);color:var(--real-muted);background:var(--real-raised)}
+.real-app-rail>span{display:grid;place-items:center;width:26px;height:26px;background:#fff;border:var(--real-hairline);border-radius:6px;color:var(--real-ink)}
+.canvas .product-stage .conversation-list{background:var(--real-raised);border-color:var(--real-border);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+.canvas .product-stage .conversation-list>*{flex-shrink:0}
+.canvas .product-stage .conversation-list .list-footer{position:static;padding:8px 10px;margin-top:auto;font-size:8px}
+.canvas .product-stage .list-heading{padding:16px 12px 11px}.canvas .product-stage .list-heading h2{font-weight:500}
+.canvas .product-stage .list-heading>span{display:none}.real-online-dot{display:inline-block;width:5px;height:5px;flex-shrink:0;border-radius:50%;background:var(--real-action);box-shadow:0 0 0 2px var(--real-selected)}
+.list-heading .real-online-dot{margin-left:auto}
+.canvas .product-stage .real-inbox-tabs.list-tabs{display:flex;gap:0;align-items:center;justify-content:space-around;margin:0 10px 10px;padding:2px;border:var(--real-hairline);border-radius:30px;background:var(--real-raised);font-size:8px;color:var(--real-muted)}
+.real-inbox-tabs>span{padding:5px 8px;border-radius:20px}.real-inbox-tabs .real-tab-selected{border:var(--real-hairline);background:#fff;color:var(--real-ink)}
+.real-search{display:flex;align-items:center;gap:6px;margin:0 10px 12px;padding:7px 9px;border:var(--real-hairline);border-radius:20px;background:#fff;color:var(--real-muted);font-size:9px}
+.canvas .product-stage .conversation{padding:10px;border:0;margin:0 7px 3px;width:calc(100% - 14px);border-radius:10px;color:var(--real-ink)}
+.canvas .product-stage .conversation.selected{background:var(--real-selected);box-shadow:inset 0 0 0 1px var(--real-border)}
+.canvas .product-stage .conversation.selected strong{color:var(--real-ink)}
+.canvas .product-stage .conversation.selected .avatar,.canvas .product-stage .avatar{background:var(--real-selected);color:var(--real-action);border:var(--real-hairline)}
+.canvas .product-stage .conversation-copy time{font-size:7px}.canvas .product-stage .conversation-copy small{color:var(--real-action);display:inline-flex;border-radius:12px;background:var(--real-selected);padding:2px 5px}
+.canvas .product-stage .chat{background:linear-gradient(180deg,var(--real-raised),var(--real-chat));min-height:0}
+.canvas .product-stage .chat-heading,.canvas .product-stage .chat-controls{background:var(--real-raised);border-color:var(--real-border)}
+.canvas .product-stage .chat-heading .avatar{background:var(--real-selected);color:var(--real-action)}
+.real-status-badge{font-size:8px;padding:4px 7px;border-radius:15px;background:var(--real-selected);color:var(--real-action);white-space:nowrap;margin-left:auto}
+.canvas .product-stage .messages{min-height:0;overflow-y:auto;overscroll-behavior:contain;flex:1}
+.canvas .product-stage .bubble{color:var(--real-ink);background:#fff;box-shadow:inset 0 0 0 1px var(--real-border);border-radius:12px}
+.canvas .product-stage .bubble.incoming{border-bottom-left-radius:3px}
+.canvas .product-stage .bubble.outgoing{background:var(--real-action);color:#fff;border-bottom-right-radius:3px;box-shadow:none}
+.canvas .product-stage .outgoing time,.canvas .product-stage .outgoing time svg{color:var(--real-selected)}
+.canvas .product-stage .message-author,.canvas .product-stage .message-author svg,.canvas .product-stage .context,.canvas .product-stage .context svg{color:var(--real-muted)}
+.canvas .product-stage .chat-controls button{background:var(--real-action);border-color:var(--real-action);border-radius:22px;color:#fff;min-height:28px}
+.canvas .product-stage .chat-controls button:hover{background:var(--real-ink);border-color:var(--real-ink)}
+.real-composer-preview{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0 10px 10px;border:var(--real-hairline);border-radius:22px;background:var(--real-raised);color:var(--real-muted);font-size:8px}
+.real-composer-preview>span:first-child{flex:1}.real-composer-preview>span:last-child{padding:4px 7px;border:var(--real-hairline);border-radius:20px}
+.canvas .product-stage .inbox-bottom{background:var(--real-raised);color:var(--real-muted);border-color:var(--real-border)}
+/* Agent illustration only: fixed exterior, useful configuration, no scrolling. */
+.canvas .product-stage .operation-panel{overflow:visible}
+.canvas .product-stage .real-agent-body{height:372px;display:flex;flex-direction:column;padding:16px;gap:10px;overflow:visible}
+.canvas .product-stage .agent-config-illustration>h2,.canvas .product-stage .agent-config-illustration>.muted{display:none}
+.canvas .product-stage .agent-config-identity.team-member{display:flex;align-items:center;gap:10px;margin:0}
+.real-agent-symbol{display:grid;place-items:center;width:40px;height:40px;flex-shrink:0;background:var(--real-selected);color:var(--real-action);border-radius:12px}
+.canvas .product-stage .agent-config-identity strong{font-size:12px;font-weight:500;line-height:1.4;color:var(--real-ink)}
+.canvas .product-stage .agent-config-identity small{display:block;font-size:9px;line-height:1.5;margin-top:4px;color:var(--real-muted)}
+.canvas .product-stage .agent-config-fields.activity{display:grid;gap:0;margin:0;padding:0;border:var(--real-hairline);border-radius:10px;background:var(--real-raised)}
+.agent-config-fields>div{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:9px}
+.agent-config-fields>div+div{border-top:var(--real-hairline)}
+.agent-config-fields dt{display:flex;align-items:center;gap:6px;color:var(--real-muted);font-size:9px;line-height:1.4}
+.agent-config-fields dt svg{flex-shrink:0;color:var(--real-action)}
+.agent-config-fields dd{margin:0;color:var(--real-ink);font-size:10px;line-height:1.4}
+.canvas .product-stage .agent-activity-label.team-label{display:flex;align-items:center;gap:8px;margin:0;font-size:9px;color:var(--real-ink)}
+.canvas .product-stage .agent-activity-label.team-label>span{font-size:8px;color:var(--real-muted)}
+.canvas .product-stage .real-agent-consumption.operation-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.canvas .product-stage .real-agent-consumption strong{font-size:19px;font-weight:500;color:var(--real-ink)}
+.canvas .product-stage .real-agent-consumption span{font-size:8px;color:var(--real-muted);line-height:1.4;margin-top:3px}
+.canvas .product-stage .real-agent-meter.allocation{margin:0;height:3px;background:var(--real-border);flex-shrink:0}
+.canvas .product-stage .operation-panel .real-agent-meter.allocation i{background:var(--real-border)}
+.canvas .product-stage .agent-config-illustration .panel-note{font-size:8px;line-height:1.5;padding:0;margin-top:auto;color:var(--real-muted)}
+/* Demo presentation shares these tokens; behavior and dimensions stay upstream. */
+.demo-page .demo-panel{background:var(--real-chat);border-color:var(--prisma-surface-border);color:var(--real-ink);box-shadow:0 22px 48px -26px #142b4055}
+.demo-page .demo-panel-title{background:var(--real-raised);color:var(--real-ink);border-color:var(--real-border)}
+.demo-page .demo-pill{background:var(--real-selected);color:var(--real-action)}
+.demo-page .demo-pill i,.demo-page .demo-online{background:var(--real-action)}
+.demo-page :is(.demo-clinic,.demo-chat-title,.demo-inbox-title){color:var(--real-ink);border-color:var(--real-border)}
+.demo-page .demo-clinic-icon,.demo-page .demo-avatar{background:var(--real-selected);color:var(--real-action);border:var(--real-hairline)}
+.demo-page .demo-client .demo-transcript{background:linear-gradient(180deg,var(--real-shell),var(--real-border))}
+.demo-page .demo-client .demo-clinic{background:var(--real-selected);margin-inline:0;padding-inline:18px}
+.demo-page .demo-company .demo-panel-title{background:var(--real-border)}
+.demo-page .demo-conversations{background:linear-gradient(180deg,var(--prisma-fog-light),var(--real-border));border-color:var(--prisma-surface-border)}
+.demo-page .demo-tabs{border:var(--real-hairline);border-radius:20px;background:var(--real-raised);padding:5px 8px;margin:0 0 3px;gap:14px}
+.demo-page .demo-tabs>span:first-child{color:var(--real-action)}
+.demo-page .demo-tabs b{background:var(--real-selected)}
+.demo-page .demo-selected{background:var(--real-selected);border:var(--real-hairline);border-radius:12px}
+.demo-page .demo-chat-title{background:var(--real-shell)}
+.demo-page .demo-business-chat{background:linear-gradient(180deg,var(--real-chat),var(--real-border))}
+.demo-page .demo-business-chat .demo-message.from-client{background:#fff;color:var(--real-ink);align-self:flex-start;border-color:var(--real-border);border-radius:12px 12px 12px 3px}
+.demo-page .demo-business-chat .demo-message.from-client small,.demo-page .demo-business-chat .demo-message.from-client small svg{color:var(--real-muted)}
+.demo-page .demo-business-chat .demo-message.from-assistant{background:var(--real-action);color:#fff;align-self:flex-end;border-color:var(--real-action);border-radius:12px 12px 3px 12px}
+.demo-page .demo-business-chat .demo-message.from-assistant small{color:var(--real-selected)}
+.demo-page .demo-message{border-color:var(--real-border);border-radius:12px}
+.demo-page .demo-client .demo-message.from-client{background:var(--real-action);border-color:var(--real-action)}
+.demo-page .demo-client .demo-message.from-client small,.demo-page .demo-client .demo-message.from-client small svg{color:var(--real-selected)}
+.demo-page .demo-client .demo-message.from-assistant{background:#fff;color:var(--real-ink)}
+.demo-page .demo-business-chat .demo-typing{background:var(--real-selected);color:var(--real-action);border-color:var(--real-border)}
+.demo-page :is(.demo-client-compose,.demo-manual-compose){background:var(--real-raised);border-color:var(--real-border)}
+.demo-page .demo-input{border-color:var(--real-border);border-radius:24px;background:#fff}
+.demo-page .demo-client-compose button,.demo-page .demo-manual-compose button{background:var(--real-action);border-color:var(--real-action);border-radius:24px}
+.demo-page .demo-client-compose button:not(:disabled):hover{background:var(--real-ink)}
+.demo-page .demo-assume{border-color:var(--real-action);color:var(--real-action);border-radius:24px}
+.demo-page .demo-secretary{border-color:var(--real-border)}
+.demo-page .demo-manual-compose{border-radius:22px}
+/* Existing management mockup: same content and tabs, shared product surfaces. */
+.canvas .platform-preview{background:var(--real-shell);border-color:var(--real-border);color:var(--real-ink)}
+.canvas .platform-preview .platform-chrome,.canvas .platform-preview .platform-bottom{background:var(--real-raised);border-color:var(--real-border);color:var(--real-muted)}
+.canvas .platform-preview .platform-nav{background:var(--real-raised);border-color:var(--real-border)}
+.canvas .platform-preview .platform-nav button{color:var(--real-ink);border-radius:8px}
+.canvas .platform-preview .platform-nav button[aria-selected=true]{background:var(--real-selected);color:var(--real-action)}
+.canvas .platform-preview .platform-nav button:hover{background:var(--real-border)}
+.canvas .platform-preview .platform-content{background:linear-gradient(180deg,var(--real-shell),var(--real-chat))}
+.canvas .platform-preview .preview-contacts{background:var(--real-raised);border-radius:10px}
+.canvas .platform-preview .preview-contact{border-color:var(--real-border)}
+.canvas .platform-preview .preview-contact.chosen{background:var(--real-selected);border-radius:10px}
+.canvas .platform-preview :is(.preview-user,.preview-avatar){background:var(--real-selected);color:var(--real-action);border:var(--real-hairline)}
+.canvas .platform-preview :is(.preview-owner,.preview-ai-label){color:var(--real-action)}
+.canvas .platform-preview .preview-owner{background:var(--real-selected);border-radius:12px;padding:2px 5px}
+.canvas .platform-preview .preview-message{background:#fff;color:var(--real-ink);box-shadow:inset 0 0 0 1px var(--real-border);border-radius:12px 12px 12px 3px}
+.canvas .platform-preview .preview-message.reply{background:var(--real-action);color:#fff;box-shadow:none;border-radius:12px 12px 3px 12px}
+.canvas .platform-preview :is(.preview-mode,.agent-preview dl>div,.preview-history li,.preview-operation dl>div){border-color:var(--real-border)}
+.canvas .platform-preview :is(.preview-flow-line>span,.route-symbol){background:var(--real-raised);border-color:var(--real-border);color:var(--real-action)}
+.canvas .platform-preview .preview-flow-line>i{background:var(--real-action)}
+@media(min-width:1251px) and (max-width:1699px){
+ .canvas .product-stage .real-dashboard-body{width:280px}
+ .canvas .product-stage .real-agent-body{width:250px;margin-left:auto}
+}
+@media(min-width:801px) and (max-width:1250px){
+ .canvas .product-stage .real-dashboard-body,.canvas .product-stage .real-agent-body{width:100%}
+}
+@media(max-width:800px){
+ .canvas .product-stage :is(.flow-panel,.operation-panel){background:transparent;border-color:transparent;box-shadow:none}
+ .canvas .product-stage .flow-panel:before,.canvas .product-stage .operation-panel:before{background:var(--real-shell)}
+ .canvas .product-stage .flow-panel{height:228px}
+ .canvas .product-stage .mobile-operation-column .operation-panel{height:153px}
+ .canvas .product-stage .real-dashboard-body{height:192px;padding:8px;display:flex;overflow:visible}
+ .canvas .product-stage .real-dashboard-body>h2,.canvas .product-stage .real-dashboard-body>.live,.canvas .product-stage .real-dashboard-body>.panel-note{display:none}
+ .canvas .product-stage .real-dashboard-flow{margin:0;gap:9px;display:flex;flex-direction:column}
+ .real-kpis{gap:4px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .canvas .product-stage .real-kpi.node{display:flex;padding:6px 4px;gap:5px;font-size:8px;line-height:1.35;border-radius:8px;min-height:69px}
+ .real-kpi strong{font-size:20px;margin-top:7px}.canvas .product-stage .real-kpi.node small{display:none}
+ .real-conversation-chart{padding:8px;border-radius:8px}.real-conversation-chart figcaption{font-size:9px;line-height:1.4}
+ .real-chart-plot{height:51px;gap:9px;margin-top:9px}.real-chart-column{padding-bottom:13px}.real-chart-column>small{font-size:7px}
+ .canvas .product-stage .real-dashboard-context.connector.branch{margin:0;min-height:0;font-size:8px}.canvas .product-stage .real-dashboard-context.branch span{font-size:8px;line-height:1.4}
+ .canvas .product-stage .real-dashboard-context.connector.branch{display:none}
+ .real-panel-caption{display:none}
+ .canvas .product-stage .real-inbox-grid{grid-template-columns:34% minmax(0,1fr)}
+ .real-app-rail{display:none}
+ .canvas .product-stage .real-inbox-tabs.list-tabs{margin:0 5px 5px;padding:1px;flex-wrap:nowrap;justify-content:space-around;font-size:8px;gap:0}
+ .real-inbox-tabs>span{padding:3px}.real-inbox-tabs>span:nth-child(-n+2){display:none}
+ .real-search{display:none}
+ .canvas .product-stage .list-heading{padding:8px 7px 6px}.canvas .product-stage .list-heading h2{font-size:16px}
+ .canvas .product-stage .conversation{margin:0 4px 2px;width:calc(100% - 8px);padding:7px;min-height:44px;border-radius:8px}
+ .canvas .product-stage .conversation-copy strong{font-size:10px}
+ .canvas .product-stage .conversation-copy small{font-size:8px;padding:1px 4px;margin-top:4px}
+ .canvas .product-stage .real-status-badge{display:none}
+ .canvas .product-stage .chat-heading{padding:6px 8px;min-height:42px}
+ .canvas .product-stage .messages{padding:8px;gap:7px}
+ .canvas .product-stage .bubble{padding:7px 8px;font-size:10px;line-height:1.45}
+ .canvas .product-stage .context{font-size:8px;line-height:1.4;flex-wrap:wrap}
+ .canvas .product-stage .chat-controls{padding:6px;gap:4px;font-size:8px}.canvas .product-stage .chat-controls>span{font-size:8px}
+ .canvas .product-stage .chat-controls button{font-size:9px;min-height:28px;margin-right:0;padding:5px 8px}
+ .canvas .product-stage .real-composer-preview{display:none}
+ .canvas .product-stage .real-agent-body{height:117px;width:100%;padding:7px 8px;display:grid;grid-template-rows:31px 48px 12px;gap:4px;overflow:visible}
+ .canvas .product-stage .agent-config-illustration>.operation-stats,.canvas .product-stage .agent-config-illustration>.allocation,.canvas .product-stage .agent-config-illustration>.team-label{display:none}
+ .canvas .product-stage .agent-config-identity.team-member{gap:6px;align-items:center}
+ .real-agent-symbol{width:24px;height:26px;border-radius:7px}.real-agent-symbol svg{width:17px}
+ .canvas .product-stage .agent-config-identity strong{font-size:10px;line-height:1.2}
+ .canvas .product-stage .agent-config-identity small{font-size:8px;line-height:1.2;margin-top:2px}
+ .canvas .product-stage .agent-config-fields.activity{display:grid;grid-template-columns:1fr 1fr;gap:3px;border:0;background:none;border-radius:0}
+ .agent-config-fields>div{display:flex;align-items:center;padding:3px;border:var(--real-hairline);border-radius:5px;background:var(--real-raised)}
+ .agent-config-fields>div+div{border-top:var(--real-hairline)}
+ .agent-config-fields dt{font-size:8px;line-height:9px;gap:3px;color:var(--real-ink)}.agent-config-fields dt svg{width:9px;height:9px}
+ .agent-config-fields dd{display:none}
+ .canvas .product-stage .agent-config-illustration .panel-note{display:flex;font-size:7px;line-height:10px;margin:0;gap:3px;white-space:nowrap}
+ .canvas .product-stage .agent-config-illustration .panel-note svg{width:10px;height:10px}
+ .demo-page .demo-tabs{padding:4px 7px;margin:0;gap:8px}
+}
+@media(min-width:420px) and (max-width:800px){.canvas .product-stage .flow-panel{height:226px}.canvas .product-stage .real-dashboard-body{height:190px}}

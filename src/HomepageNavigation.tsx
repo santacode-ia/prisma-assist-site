@@ -4,13 +4,21 @@ import {useMobileHomepage} from './MobileHomepageExperience';
 
 const GlassSurface = lazy(()=>import('./components/GlassSurface'));
 
-export default function HomepageNavigation({onExplore}:{onExplore:(area:string)=>void}) {
+export const navigation = [
+  {label:'Plataforma',href:'/'},
+  {label:'Soluções',href:'/solucoes'},
+  {label:'Contato',href:'/contato'},
+  {label:'Empresa',href:'/empresa'},
+  {label:'Testar',href:'/testar'},
+];
+
+export default function HomepageNavigation() {
   const mobile = useMobileHomepage();
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [open,setOpen] = useState(false);
   // Lazy glass replaces its fallback; restore focus on the real first option.
-  const firstOption = useCallback((button:HTMLButtonElement|null)=>{
+  const firstOption = useCallback((button:HTMLAnchorElement|null)=>{
     if (button?.closest('nav')?.matches(':popover-open')) button.focus({preventScroll:true});
   }, []);
   const close = () => {if (nav.current?.matches(':popover-open')) nav.current.hidePopover();};
@@ -21,19 +29,14 @@ export default function HomepageNavigation({onExplore}:{onExplore:(area:string)=
     const sync = () => {
       const shown = element.matches(':popover-open');
       setOpen(shown);
-      if (shown) element.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true});
+      if (shown) element.querySelector<HTMLAnchorElement>('a')?.focus({preventScroll:true});
     };
     element.addEventListener('toggle',sync);
     return ()=>element.removeEventListener('toggle',sync);
   }, [mobile]);
 
-  const options = <>
-    <button ref={firstOption} onClick={()=>onExplore('inbox')}>Plataforma</button>
-    <button onClick={()=>onExplore('flow')}>Soluções</button>
-    <button className="contact-pending" disabled title="Canal de contato em definição"><span>Contato</span></button>
-    <button onClick={()=>onExplore('company')}>Empresa</button>
-    <a href="/testar">Testar</a>
-  </>;
+  const current = window.location.pathname.replace(/\/$/,'') || '/';
+  const options = navigation.map(({label,href},index)=><a key={href} ref={index===0?firstOption:undefined} href={href} aria-current={current===href?'page':undefined}>{label}</a>);
 
   if (!mobile) return <nav id="home-navigation" aria-label="Navegação principal">{options}</nav>;
   return <>

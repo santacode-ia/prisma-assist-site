@@ -1,7 +1,6 @@
-import {ANIMATION_V1} from './animations/ANIMATION_V1';
-import {ANIMATION_V2} from './animations/ANIMATION_V2';
-import {easeOut,motionVersion} from './animations/types';
-import {useLayoutEffect, useRef, useState, useSyncExternalStore, type RefObject} from 'react';
+import {fadeIn} from './animations/FadeIn';
+import {easeOut} from './animations/types';
+import {useLayoutEffect, useState, useSyncExternalStore, type RefObject} from 'react';
 
 const mobileQuery = '(max-width:800px)';
 const reducedQuery = '(prefers-reduced-motion: reduce)';
@@ -29,23 +28,14 @@ export function CinematicText({text, className = ''}:{text:string;className?:str
   </span>)}</span></span>;
 }
 
-// Coordinates copied verbatim from public/prisma-triangle.svg, the current official asset.
-const prismaPath = 'M627 342 296 904H953L627 342Z M627 342V728L296 904 M627 728 953 904';
-// The same six official edges, phased independently without changing the symbol.
-const prismaStrokes = ['M627 342 296 904','M296 904H953','M953 904 627 342','M627 342V728','M627 728 296 904','M627 728 953 904'];
-
 export function useMobileIntroduction(root:RefObject<HTMLElement|null>) {
-  const [version] = useState(motionVersion);
-  const [loader, setLoader] = useState(()=>version==='v1' && matchMedia(mobileQuery).matches && shouldIntroduce());
-  const overlay = useRef<HTMLDivElement>(null);
   const [carouselReady,setCarouselReady] = useState(()=>!shouldIntroduce());
 
   useLayoutEffect(()=>{
     const page = root.current;
     if (!page) return;
     const mobile = matchMedia(mobileQuery), reduced = matchMedia(reducedQuery);
-    const isMobile = mobile.matches;
-    page.dataset.motion=version;
+    page.dataset.motion='fade';
     let disposed = false;
     let animations:Animation[] = [];
     let fallback:ReturnType<typeof setTimeout> | undefined;
@@ -74,7 +64,7 @@ export function useMobileIntroduction(root:RefObject<HTMLElement|null>) {
       animations.forEach(animation=>animation.cancel());
       animations = [];
       page.dataset.intro = 'complete';
-      if (!disposed) {setLoader(false);setCarouselReady(true);}
+      if (!disposed) setCarouselReady(true);
     };
     const onPreference = () => {align(); finish();};
     const onInteraction = () => {if (page.dataset.intro !== 'complete') finish();};
@@ -89,7 +79,7 @@ export function useMobileIntroduction(root:RefObject<HTMLElement|null>) {
 
     if (shouldIntroduce() && typeof page.animate === 'function') {
       try {
-        page.dataset.intro = isMobile && version==='v1'?'loader':'running';
+        page.dataset.intro = 'running';
         window.scrollTo({top:0,behavior:'instant'});
         const start = document.timeline.currentTime as number;
         const animate = (element:Element|null, frames:Keyframe[], at:number, duration:number, id:string, easing=easeOut) => {
@@ -99,15 +89,10 @@ export function useMobileIntroduction(root:RefObject<HTMLElement|null>) {
           animation.startTime = start;
           animations.push(animation);
           // Cancel, rather than retain identity transforms/filter:blur(0), at rest.
-          // The fading overlay must stay transparent until React unmounts it;
-          // cancelling it first would briefly restore its opaque base style.
-          if (id !== 'loader-exit') animation.finished.then(()=>animation.cancel()).catch(()=>{});
+          animation.finished.then(()=>animation.cancel()).catch(()=>{});
           return animation;
         };
-        const schedule = version==='v2'?ANIMATION_V2:ANIMATION_V1;
-        schedule({page,isMobile,overlay,animate,finish,setLoader,setCarouselReady,
-          get disposed(){return disposed;},
-          get animations(){return animations;},
+        fadeIn({page,animate,finish,
           onDeadline:delay=>{fallback=setTimeout(finish,delay);}
         });
       } catch { finish(); }
@@ -127,16 +112,7 @@ export function useMobileIntroduction(root:RefObject<HTMLElement|null>) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('wheel', onWheel);
     };
-  }, [root,version]);
+  }, [root]);
 
-  return {loader, overlay, carouselReady};
-}
-
-export default function MobileHomepageExperience({loader,overlay}:{loader:boolean;overlay:RefObject<HTMLDivElement|null>}) {
-  return loader ? <div ref={overlay} className="prisma-loader" aria-hidden="true">
-    <svg viewBox="280 326 690 594" fill="none" stroke="#000" strokeWidth="17" strokeLinejoin="miter">
-      <path d={prismaPath} opacity=".16"/>
-      {prismaStrokes.map((d,index)=><path key={d} d={d} pathLength="1" className="prisma-loader-stroke" style={{animationDelay:`${index*160}ms`}}/>)}
-    </svg>
-  </div> : null;
+  return {carouselReady};
 }

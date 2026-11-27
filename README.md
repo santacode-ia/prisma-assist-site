@@ -2,7 +2,7 @@
 
 Site institucional de uma plataforma SaaS B2B para atendimento por WhatsApp com inteligência artificial, automações e gestão de conversas
 
-**Estado:** projeto em desenvolvimento — demonstração frontend com dados fictícios, sem backend ou integrações reais conectadas
+**Estado:** site institucional com cinco páginas e demonstração com dados fictícios. A demo possui backend local e integração Groq; exige configuração privada para responder. Não há conexão real com WhatsApp nem reserva de consultas
 
 ## Stack
 
@@ -21,17 +21,25 @@ Abra http://127.0.0.1:5186
 
 ```sh
 npm run build
-npx vite preview --host 127.0.0.1 --port 5187
+npx vite preview --host 127.0.0.1 --port 5188
 ```
 
 O build verifica TypeScript e gera `dist/`. Para o smoke test, com o preview em execução:
 
 ```sh
-npx playwright install chromium
-node scripts/verify-site.mjs http://127.0.0.1:5187
+node scripts/verify-site.mjs http://127.0.0.1:5188
+npm run test:demo
 ```
 
-Opcionalmente defina `BROWSER_PATH` para um Chromium/Edge já instalado
+O smoke test utiliza o Chrome instalado. Opcionalmente defina `BROWSER_CHANNEL` ou `BROWSER_PATH` para outro Chromium/Edge instalado
+
+O backend da demonstração utiliza a porta 5187 e inicia com `npm run dev:api`, após a configuração privada local. Nunca versione arquivos `.env` ou chaves. Sem a API, `/testar` apresenta o erro real de conexão e mantém o envio desabilitado
+
+## Versão consolidada
+
+Rotas: `/`, `/solucoes`, `/contato`, `/empresa` e `/testar`. O selector claro/escuro afeta somente o Inbox ilustrativo do hero; métricas e contatos são fictícios
+
+A única entrada do hero é um fade de opacidade de 450 ms sobre branco, respeitando movimento reduzido. Não existem variantes selecionáveis por URL. Carousel, Scroll Stack e microinterações permanecem independentes. Consulte [a documentação de movimento](docs/motion/README.md)
 
 ## Estrutura
 

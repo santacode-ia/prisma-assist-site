@@ -1,0 +1,81 @@
+/* One continuous atmosphere, distributed to the actual height of each composition. */
+.solutions-page,.company-page{--page-white-end:55dvh;--page-wash-at:30%;--page-light-at:65%;--page-mist-at:100%}
+.contact-page,.demo-page{--page-white-end:40%;--page-wash-at:65%;--page-light-at:85%;--page-mist-at:100%}
+.contact-page .contact-introduction{padding:20px 0;color:var(--prisma-ui-ink)}
+.contact-page .contact-channels>div{border-color:var(--prisma-ui-line)}
+.contact-page .contact-channels dt{color:var(--prisma-ui-ink)}
+.contact-page .contact-channels dd{color:var(--prisma-ui-muted)}
+.contact-page .contact-introduction .text-link{color:var(--prisma-ui-ink);text-decoration-color:var(--prisma-ui-border)}
+.contact-page .interest-form{background:var(--prisma-ui-raised);border-color:var(--prisma-surface-border);box-shadow:var(--prisma-surface-shadow)}
+.contact-page .contact-field :is(input,textarea){background:var(--prisma-fog-wash);border-color:var(--prisma-ui-line)}
+.contact-page .site-footer{color:var(--prisma-ui-ink)}
+.contact-page .contact-layout{margin-top:32px}
+.demo-intro>p{margin-top:12px}
+@media(min-width:1101px) and (min-height:740px){
+ /* Content determines its own minimum size; validation/zoom may add honest scroll. */
+ .contact-page{min-height:100dvh;display:flex;flex-direction:column}
+ .contact-page .site-header{flex-shrink:0}
+ .contact-page .page-content{width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:clamp(24px,4dvh,38px)}
+ .contact-page .page-heading{width:100%;max-width:none;display:block;text-align:center;padding:12px 0 24px}
+ .contact-page .page-heading p{max-width:720px;margin:12px auto 0;font-size:14px;line-height:1.75}
+ .contact-page .contact-layout{grid-template-columns:1fr 1.12fr;gap:7%;padding:0 0 18px;align-items:stretch}
+ .contact-page .contact-introduction{padding:24px 30px 24px 0;display:flex;flex-direction:column;justify-content:center}
+ .contact-page .contact-introduction h2{font-size:32px;margin-bottom:16px}
+ .contact-page .contact-introduction>p{font-size:14px;line-height:1.75;margin:0}
+ .contact-page .contact-channels{margin:24px 0 0}
+ .contact-page .contact-channels>div{padding:18px 0}
+ .contact-page .contact-introduction .text-link{margin-top:14px}
+ .contact-page .interest-form{padding:24px 28px}
+ .contact-page .interest-heading h2{font-size:24px;margin-bottom:8px}
+ .contact-page .interest-heading p{font-size:12px;line-height:1.65;margin-bottom:16px}
+ .contact-page .interest-form fieldset{gap:14px 18px;margin-bottom:16px}
+ .contact-page .interest-form legend{margin-bottom:12px}
+ .contact-page .contact-field label{margin-bottom:6px}
+ .contact-page .contact-field :is(input,textarea){min-height:42px;padding:10px 12px;font-size:14px}
+ .contact-page .contact-field textarea{min-height:76px;height:76px}
+ .contact-page .contact-field small{margin-top:5px;line-height:1.5}
+ .contact-page .interest-form .primary{min-height:44px;padding-block:10px}
+ .contact-page .form-privacy{margin-top:12px}
+ .contact-page .site-footer{width:100%;flex-shrink:0;padding-block:14px;font-size:10px}
+
+ /* A measured-height header, compact intro, flexible chats and a secondary rail. */
+ .demo-page{height:100dvh;min-height:740px;display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-bottom:12px}
+ .demo-page .demo-intro{padding:6px var(--site-space) 14px}
+ .demo-page .demo-intro>p{max-width:850px;margin:10px auto 0;font-size:14px;line-height:1.65}
+ .demo-page .demo-panels{width:100%;max-width:1580px;min-height:0;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);grid-template-rows:minmax(0,1fr) auto;gap:12px 20px;margin:0 auto}
+ .demo-page .demo-panel{height:auto;min-height:0}
+ .demo-page .demo-client,.demo-page .demo-company{height:100%}
+ .demo-page .demo-transcript{overflow-y:auto;min-height:0}
+ .demo-page .demo-conversations{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .demo-page .demo-business-chat{min-height:0}
+ .demo-page .demo-client-compose{flex-shrink:0}
+ .demo-page .demo-mode-control{position:absolute;right:var(--site-space);top:4px;margin:0;align-items:flex-end;font-size:10px;gap:4px}
+ .demo-page .demo-mode-control select{font-size:10px;padding:6px;max-width:158px}
+ .demo-page:has(.demo-limit){grid-template-rows:auto auto minmax(0,1fr) auto}
+ .demo-page .demo-limit{width:calc(100% - 2 * var(--site-space));max-width:1450px;margin:10px auto 0;padding:12px 18px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:center}
+ .demo-page .demo-limit h2{font-size:16px;margin:0}
+ .demo-page .demo-limit p{font-size:11px;line-height:1.6;margin:0;grid-column:1;grid-row:2}
+ .demo-page .demo-limit button{grid-column:2;grid-row:1;min-height:36px;padding:8px 12px;font-size:11px}
+ .demo-page .demo-limit small{grid-column:2;grid-row:2;font-size:10px;margin:0}
+}
+@media(min-width:1101px) and (max-height:820px) and (min-height:740px){
+ .contact-page .contact-layout{padding-bottom:0}
+ .contact-page .site-footer{padding-block:6px}
+ .contact-page .page-heading{padding-top:4px;padding-bottom:18px}
+ .contact-page .page-heading h1{font-size:38px}
+ .contact-page .contact-introduction{padding:20px 24px 20px 0}
+ .contact-page .contact-introduction h2{font-size:29px}
+ .contact-page .contact-channels{margin-top:18px}
+ .contact-page .contact-channels>div{padding:14px 0}
+ .demo-page .demo-intro{padding-top:2px;padding-bottom:12px}
+ .demo-page .demo-intro h1{font-size:38px}
+}
+@media(max-width:800px){
+ .contact-page .page-heading{padding-top:8px}
+ .contact-page .contact-introduction{padding:8px 0}
+ .contact-page .contact-introduction h2{margin-top:0}
+ .contact-page .contact-introduction>p{font-size:14px;line-height:1.8;margin:0}
+ .demo-page .demo-panels{margin-top:24px}
+ .demo-page .demo-intro>p{margin-top:14px}
+ .demo-page .demo-clinic div>span{font-size:10px;line-height:1.6}
+}

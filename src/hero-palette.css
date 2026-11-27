@@ -1,8 +1,14 @@
 /* OCEANIC PRECISION: three distinct product surfaces, one shared family. */
-.canvas {
-  --prisma-ivory:#eee3cc;
+:root {
   --prisma-ice:#e6f0fa;
   --prisma-ocean:#174a7c;
+  /* Historical atmosphere: eea8980, refinement-v12.css, mobile gradient at 81%. */
+  --prisma-mist:#9bafc6;
+  --prisma-fog-light:#c7d3e2;
+  --prisma-fog-wash:#edf2f7;
+  --prisma-surface-border:#142b4026;
+  --prisma-surface-shadow:0 20px 48px -32px #142b4055;
+  --prisma-page-base:var(--prisma-mist);
   --prisma-aqua:#2fd3a0;
   --prisma-ocean-raised:#286494;
   --prisma-ice-depth:#cfe1f3;
@@ -12,16 +18,23 @@
   --prisma-ui-line:#174a7c30;
   --prisma-ui-border:#174a7c66;
   --prisma-ui-surface:linear-gradient(155deg,#ffffff,#f6faff 60%,var(--prisma-ice));
-  background:var(--prisma-ivory);
 }
+.site-page,.canvas .hero{--prisma-page-background:linear-gradient(180deg,#fff 0%,#fff var(--page-white-end,55dvh),var(--prisma-fog-wash) var(--page-wash-at,85dvh),var(--prisma-fog-light) var(--page-light-at,115dvh),var(--prisma-mist) var(--page-mist-at,160dvh))}
+.canvas {background:var(--prisma-page-base)}
 .canvas .hero {
-  background:linear-gradient(180deg,#ffffff 0px,#ffffff 300px,#faf9f5 560px,#f2ebdd 900px,var(--prisma-ivory) 1300px);
+  background:var(--prisma-page-background);
 }
 .canvas .hero:before {
-  background:radial-gradient(ellipse 38% 42% at 24% 62%,#c6bba230,transparent),
-    radial-gradient(ellipse 32% 40% at 82% 55%,#bcb4a428,transparent),
-    linear-gradient(180deg,transparent,#e5dac3 85%);
+  background:none;
 }
+/* Historical mineral boundary: eea8980 / refinement-v12.css, lines 24 and 28. */
+.canvas .institutional-area{background:linear-gradient(180deg,#879db7 0,#d8e1ec 150px,#edf0f5 300px,#f6f7f8 600px,#eef2f4 100%);border-top-color:#a6b9cc45}
+@media(max-width:800px){.canvas .institutional-area{background:linear-gradient(180deg,#9bafc5,#edf0f5 260px,#f6f7f8 600px,#eef2f4 100%)}}
+.canvas :is(.hero-footer,.hero-footer>*,.detail,.detail strong,.detail p){color:var(--prisma-ui-ink)}
+.site-page .primary{background:#fff;color:var(--prisma-ui-ink);border-color:var(--prisma-ui-border);box-shadow:0 6px 18px -12px #142b4033;transition:background 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.site-page .primary:hover{background:var(--prisma-fog-wash);border-color:var(--prisma-ui-muted);box-shadow:0 8px 22px -12px #142b4044}
+.canvas .testar-cta,.site-page .page-invitation .primary{background:var(--prisma-ui-ink);color:#fff;border-color:var(--prisma-ui-ink);box-shadow:0 8px 20px -12px #142b4070;transition:background 180ms ease,border-color 180ms ease,box-shadow 180ms ease}
+.canvas .testar-cta:hover,.site-page .page-invitation .primary:hover{background:var(--prisma-ui-muted);color:#fff;border-color:var(--prisma-ui-muted);box-shadow:0 10px 24px -12px #142b4070}
 .canvas .product-stage {
   --panel:var(--prisma-ice);
   --line:var(--prisma-ui-line);

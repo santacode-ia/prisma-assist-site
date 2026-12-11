@@ -1,18 +1,10 @@
-import {useState,type ReactNode} from 'react';
+import {useState} from 'react';
 import {MessageSquare,Workflow,Sparkles,Users,ShieldCheck,Eye,Mail,MessageCircle} from 'lucide-react';
-import SiteHeader from './SiteHeader';
+import {PageShell,PageHeading,PageInvitation} from './PageShell';
 import EditorialStack from './EditorialStack';
 import {CompactInboxPreview} from './HeroRealPanels';
 import './inbox-showcase.css';
 import {solutions,company,contact} from './site-content';
-
-function PageShell({children,className=''}:{children:ReactNode;className?:string}){
-  return <main className={`site-page ${className}`}><SiteHeader/><div className="page-content">{children}</div><footer className="site-footer"><a href="/">PRISMA ASSIST</a><span>Inteligência, automação e pessoas.</span><a href="/testar">Conhecer a demonstração</a></footer></main>;
-}
-function PageHeading({title,subtitle}:{title:string;subtitle:string}){
-  return <div className="page-heading"><h1>{title}</h1><p>{subtitle}</p></div>;
-}
-function PageInvitation(){return <div className="page-invitation"><div><h2>Veja a inteligência em ação</h2><p>Explore uma conversa na demonstração da PRISMA ASSIST.</p></div><a className="primary" href="/testar">Testar agora</a></div>}
 
 export function SolutionsPage(){return <PageShell className="solutions-page"><PageHeading title={solutions.title} subtitle={solutions.subtitle}/>
   <EditorialStack>

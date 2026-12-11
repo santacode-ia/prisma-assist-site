@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-ssr/
 .env
 .env.*
 !.env.demo.example
@@ -25,6 +26,7 @@ qa/
 /PLAN.md
 /scripts/*
 !/scripts/verify-site.mjs
+!/scripts/prerender.mjs
 .DS_Store
 Thumbs.db
 .idea/

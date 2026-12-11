@@ -37,15 +37,40 @@ O backend da demonstração utiliza a porta 5187 e inicia com `npm run dev:api`,
 
 ## Versão consolidada
 
-Rotas: `/`, `/solucoes`, `/contato`, `/empresa` e `/testar`. O selector claro/escuro afeta somente o Inbox ilustrativo do hero; métricas e contatos são fictícios
+Rotas: `/`, `/solucoes`, `/contato`, `/empresa`, `/testar`, `/blog`, `/blog/<post>` e `/para/<segmento>`. O selector claro/escuro afeta somente o Inbox ilustrativo do hero; métricas e contatos são fictícios
 
 A única entrada do hero é um fade de opacidade de 450 ms sobre branco, respeitando movimento reduzido. Não existem variantes selecionáveis por URL. Carousel, Scroll Stack e microinterações permanecem independentes. Consulte [a documentação de movimento](docs/motion/README.md)
+
+## Blog e páginas por segmento (SEO)
+
+O blog e as páginas por segmento são gerados como HTML estático no `npm run build` (`scripts/prerender.mjs`), com título, descrição, canonical, Open Graph e dados estruturados próprios. O mesmo passo gera `sitemap.xml` e `robots.txt`, e grava os metadados das páginas institucionais
+
+**Novo post:** crie `src/content/blog/<slug-do-post>.md`. O nome do arquivo vira a URL `/blog/<slug-do-post>`:
+
+```md
+---
+title: Título do artigo (aparece no Google)
+description: Resumo de 1 a 2 frases, até cerca de 155 caracteres
+date: 2026-12-11
+segment: advogados
+---
+
+Texto em Markdown. Use ## para seções e links internos como [texto](/para/advogados).
+```
+
+`segment` é opcional e liga o post à página do segmento. `updated: AAAA-MM-DD` registra uma atualização. Campos ausentes ou segmento inexistente interrompem o build com uma mensagem clara
+
+**Novo segmento:** adicione um bloco em `src/content/segments.ts`, com texto próprio. Ele passa a existir em `/para/<slug>` e aparece no blog e no sitemap
+
+O endereço canônico (`https://prismaassist.com`) fica em `src/seo.ts`. O nginx serve `/blog` a partir de `blog.html` (`try_files $uri $uri.html ...`)
 
 ## Estrutura
 
 - `src/` — página institucional, estilos, composição dos painéis e seções
 - `src/components/` — componentes visuais utilizados pelo aplicativo
 - `public/` — favicon e assets originais, com registros de geração em `public/assets/`
+- `src/content/` — posts do blog (Markdown), segmentos e páginas de conteúdo
+- `scripts/prerender.mjs` — HTML estático, sitemap e robots.txt no build
 - `scripts/verify-site.mjs` — verificação portátil do site
 - `licenses/` e `THIRD_PARTY_NOTICES.md` — licenças e atribuições
 

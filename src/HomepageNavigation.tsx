@@ -1,6 +1,7 @@
 import {lazy, Suspense, useCallback, useEffect, useRef, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 import {useMobileHomepage} from './MobileHomepageExperience';
+import {currentPath} from './location';
 
 const GlassSurface = lazy(()=>import('./components/GlassSurface'));
 
@@ -9,6 +10,7 @@ export const navigation = [
   {label:'Soluções',href:'/solucoes'},
   {label:'Contato',href:'/contato'},
   {label:'Empresa',href:'/empresa'},
+  {label:'Blog',href:'/blog'},
   {label:'Testar',href:'/testar'},
 ];
 
@@ -35,8 +37,8 @@ export default function HomepageNavigation() {
     return ()=>element.removeEventListener('toggle',sync);
   }, [mobile]);
 
-  const current = window.location.pathname.replace(/\/$/,'') || '/';
-  const options = navigation.map(({label,href},index)=><a key={href} ref={index===0?firstOption:undefined} href={href} aria-current={current===href?'page':undefined}>{label}</a>);
+  const current = currentPath();
+  const options = navigation.map(({label,href},index)=><a key={href} ref={index===0?firstOption:undefined} href={href} aria-current={current===href||(href!=='/'&&current.startsWith(href+'/'))?'page':undefined}>{label}</a>);
 
   if (!mobile) return <nav id="home-navigation" aria-label="Navegação principal">{options}</nav>;
   return <>

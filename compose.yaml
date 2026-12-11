@@ -10,11 +10,35 @@ services:
     container_name: prismaassist_site
     restart: unless-stopped
     mem_limit: 64m
+    depends_on:
+      - demo-api
     networks:
+      default:
       infra_default:
         aliases:
           - prismaassist-site
 
+  # IA da página /testar. Só o nginx do site o alcança (rede interna do projeto); a chave fica em .env.demo.
+  demo-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.demo-api
+    image: prismaassist-site-demo-api
+    container_name: prismaassist_demo_api
+    restart: unless-stopped
+    mem_limit: 128m
+    env_file: .env.demo
+    environment:
+      DEMO_PUBLIC_HOSTS: prismaassist.com,www.prismaassist.com
+    volumes:
+      - demo-data:/data
+    networks:
+      - default
+
+volumes:
+  demo-data:
+
 networks:
+  default:
   infra_default:
     external: true

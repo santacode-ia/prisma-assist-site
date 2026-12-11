@@ -21,6 +21,8 @@ check_server() {
   command -v docker >/dev/null 2>&1 || fail "'docker' não encontrado."
   docker network inspect infra_default >/dev/null 2>&1 \
     || fail "A rede externa infra_default (Caddy compartilhado) não existe neste servidor."
+  [[ -f "$ROOT/.env.demo" ]] \
+    || fail "Falta $ROOT/.env.demo (IA da página /testar). Copie .env.demo.example e preencha AI_API_KEY."
 }
 
 # Atualiza o código pelo git: só na main e sem alterações locais (nada é editado à mão no servidor).

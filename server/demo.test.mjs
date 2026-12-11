@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {mkdtempSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {request as httpRequest} from 'node:http';
 import {createDemoServer} from './demo.mjs';
-import {groqReply, ModelError} from './groq.mjs';
+import {aiReply, ModelError} from './ai.mjs';
 
 test('quota, concurrency, persistence, failures and origin isolation', async () => {
   const database=join(mkdtempSync(join(tmpdir(),'prisma-test-')),'test.sqlite');
@@ -42,7 +43,7 @@ test('quota, concurrency, persistence, failures and origin isolation', async () 
 });
 
 test('provider errors and invalid output never become fictional answers',async()=>{
-  const run=fetcher=>groqReply([],'Teste',{key:'test-only-not-a-credential',fetcher});
+  const run=fetcher=>aiReply([],'Teste',{key:'test-only-not-a-credential',fetcher});
   await assert.rejects(run(async()=>new Response('{}',{status:429})),{code:'provider_busy'});
   await assert.rejects(run(async()=>{throw new Error('timeout');}),{code:'unavailable'});
   await assert.rejects(run(async()=>Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify({reply:'Visite https://example.com',handoff:false})}}]})),{code:'invalid_reply'});
@@ -91,4 +92,31 @@ test('developer mode persists, bypasses only five messages, and fails closed out
       assert.equal((await mode('developer')).status,403);assert.equal((await post()).status,403);assert.equal(calls,20);
     } finally {await new Promise(r=>server.close(r));}
   }
+});
+
+test('public mode accepts only the site domains through the nginx client header',async()=>{
+  const database=join(mkdtempSync(join(tmpdir(),'prisma-public-test-')),'test.sqlite');
+  const server=createDemoServer({database,reply:async()=>({reply:'Resposta pública controlada.',handoff:false}),cooldown:0,
+    publicHosts:['prismaassist.com','www.prismaassist.com'],enableDeveloper:true,environment:'development'});
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const port=server.address().port;
+  const headers={Host:'prismaassist.com',Origin:'https://prismaassist.com','X-Prisma-Client-Ip':'203.0.113.7','Content-Type':'application/json'};
+  // fetch ignora o cabeçalho Host; o nginx o repassa com o domínio do site.
+  const request=(path,{method='GET',body,headers:extra={}}={})=>new Promise((done,reject)=>{
+    const req=httpRequest({host:'127.0.0.1',port,path:'/api/demo/'+path,method,headers:{...headers,...extra}},res=>{
+      let raw='';res.on('data',c=>raw+=c);res.on('end',()=>done({status:res.statusCode,headers:{get:n=>[].concat(res.headers[n]??'')[0]},json:async()=>JSON.parse(raw)}));
+    });req.on('error',reject);req.end(body);
+  });
+  try {
+    assert.equal((await request('session',{headers:{'X-Prisma-Client-Ip':''}})).status,403);
+    assert.equal((await request('session',{headers:{Host:'evil.example'}})).status,403);
+    const session=await request('session');assert.equal(session.status,200);
+    const cookie=session.headers.get('set-cookie');assert.match(cookie,/Secure/);headers.Cookie=cookie.split(';')[0];
+    assert.equal((await session.json()).developerAllowed,false);
+    const body=JSON.stringify({text:'Olá',requestId:crypto.randomUUID()});
+    assert.equal((await request('message',{method:'POST',body,headers:{Origin:'http://prismaassist.com'}})).status,403);
+    assert.equal((await request('message',{method:'POST',body,headers:{'X-Prisma-Client-Ip':'198.51.100.9'}})).status,403);
+    const ok=await request('message',{method:'POST',body});assert.equal(ok.status,200);assert.equal((await ok.json()).used,1);
+    assert.equal((await request('mode',{method:'POST',body:'{"mode":"developer"}'})).status,403);
+  } finally {await new Promise(r=>server.close(r));}
 });

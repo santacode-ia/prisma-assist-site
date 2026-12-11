@@ -1,0 +1,9 @@
+# Backend da demonstração (/testar): só módulos nativos do Node, sem dependências.
+FROM node:24-alpine
+WORKDIR /app
+COPY server/ai.mjs server/demo.mjs ./server/
+RUN mkdir /data && chown node:node /data
+USER node
+ENV NODE_ENV=production DEMO_DATA_DIR=/data
+EXPOSE 5187
+CMD ["node", "server/demo.mjs"]

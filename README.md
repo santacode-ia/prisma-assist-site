@@ -2,7 +2,7 @@
 
 Site institucional de uma plataforma SaaS B2B para atendimento por WhatsApp com inteligência artificial, automações e gestão de conversas
 
-**Estado:** site institucional com cinco páginas e demonstração com dados fictícios. A demo possui backend local e integração Groq; exige configuração privada para responder. Não há conexão real com WhatsApp nem reserva de consultas
+**Estado:** site institucional com cinco páginas e demonstração com dados fictícios. A demo possui backend próprio (local e em produção) com IA configurável por ambiente (Groq por padrão); exige configuração privada para responder. Não há conexão real com WhatsApp nem reserva de consultas
 
 ## Stack
 

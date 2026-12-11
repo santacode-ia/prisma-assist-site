@@ -5,10 +5,13 @@ import {mkdirSync} from 'node:fs';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadEnvFile} from 'node:process';
-import {groqReply, MODEL} from './groq.mjs';
+import {aiReply, aiConfig} from './ai.mjs';
 
-export function createDemoServer({database, reply = groqReply, clock = Date.now, cooldown = 4000, enableDeveloper = false, environment = process.env.NODE_ENV} = {}) {
-  const developerEnabled = enableDeveloper === true && environment === 'development';
+// publicHosts: domínios do site em produção. Com eles, o backend só é alcançado pelo nginx do site (rede interna do
+// Docker), aceita apenas esses Host/Origin em HTTPS e identifica o visitante pelo X-Prisma-Client-Ip do nginx.
+export function createDemoServer({database, reply = aiReply, clock = Date.now, cooldown = 4000, enableDeveloper = false, environment = process.env.NODE_ENV, publicHosts = null} = {}) {
+  const isPublic = Array.isArray(publicHosts) && publicHosts.length > 0;
+  const developerEnabled = !isPublic && enableDeveloper === true && environment === 'development';
   const db = new DatabaseSync(database);
   db.exec(`PRAGMA journal_mode=WAL;
     CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, ip TEXT NOT NULL, history TEXT NOT NULL DEFAULT '[]', used INTEGER NOT NULL DEFAULT 0, pending TEXT, last INTEGER NOT NULL DEFAULT 0, handoff INTEGER NOT NULL DEFAULT 0);
@@ -30,14 +33,22 @@ export function createDemoServer({database, reply = groqReply, clock = Date.now,
     res.setHeader('X-Content-Type-Options', 'nosniff');
     const send = (status, body) => { if (!res.destroyed) {res.writeHead(status, {'Content-Type':'application/json; charset=utf-8'}); res.end(JSON.stringify(body));} };
     const fail = (status, code) => send(status, {error: code});
-    const address = req.socket.remoteAddress;
-    if (!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(address)) return fail(403,'forbidden');
-    if (!['127.0.0.1:5186','localhost:5186',`127.0.0.1:${req.socket.localPort}`].includes(req.headers.host)) return fail(403,'forbidden');
+    let address = req.socket.remoteAddress;
     const origin = req.headers.origin;
-    if (origin && !['http://127.0.0.1:5186','http://localhost:5186'].includes(origin)) return fail(403,'forbidden');
+    if (isPublic) {
+      // O Caddy sobrescreve o X-Forwarded-For do visitante; o nginx o repassa neste cabeçalho.
+      const client = String(req.headers['x-prisma-client-ip'] ?? '').split(',')[0].trim();
+      if (!client || client.length > 64 || !publicHosts.includes(req.headers.host)) return fail(403,'forbidden');
+      if (origin && !publicHosts.some(host => origin === `https://${host}`)) return fail(403,'forbidden');
+      address = client;
+    } else {
+      if (!['127.0.0.1','::1','::ffff:127.0.0.1'].includes(address)) return fail(403,'forbidden');
+      if (!['127.0.0.1:5186','localhost:5186',`127.0.0.1:${req.socket.localPort}`].includes(req.headers.host)) return fail(403,'forbidden');
+      if (origin && !['http://127.0.0.1:5186','http://localhost:5186'].includes(origin)) return fail(403,'forbidden');
+      // No remote identity supplied by a reverse proxy may unlock local developer mode.
+      if (req.headers.forwarded || req.headers['x-forwarded-for'] || req.headers['x-forwarded-host'] || req.headers['x-forwarded-proto']) return fail(403,'forbidden');
+    }
     if (req.headers['sec-fetch-site'] === 'cross-site') return fail(403,'forbidden');
-    // No remote identity supplied by a reverse proxy may unlock local developer mode.
-    if (req.headers.forwarded || req.headers['x-forwarded-for'] || req.headers['x-forwarded-host'] || req.headers['x-forwarded-proto']) return fail(403,'forbidden');
     const ip = createHash('sha256').update(address).digest('hex');
     const now = clock();
     // Limit session creation / malformed requests, not just successful model calls.
@@ -57,7 +68,7 @@ export function createDemoServer({database, reply = groqReply, clock = Date.now,
         const id = randomBytes(32).toString('hex');
         db.prepare('INSERT INTO sessions(id,ip) VALUES (?,?)').run(id,ip);
         row=get(id);
-        res.setHeader('Set-Cookie',`prisma_demo=${id}; HttpOnly; SameSite=Strict; Path=/api/demo; Max-Age=2592000`);
+        res.setHeader('Set-Cookie',`prisma_demo=${id}; HttpOnly; SameSite=Strict; Path=/api/demo; Max-Age=2592000${isPublic?'; Secure':''}`);
       }
       return send(200,state(row));
     }
@@ -120,11 +131,15 @@ export function createDemoServer({database, reply = groqReply, clock = Date.now,
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-  try { loadEnvFile(resolve(root,'.env.local')); } catch { console.error('Configuração privada indisponível.');process.exit(1); }
-  if (!process.env.GROQ_API_KEY?.trim()) {console.error('GROQ_API_KEY não configurada.');process.exit(1);}
-  const folder=resolve(root,'.local-demo');mkdirSync(folder,{recursive:true});
+  const publicHosts=(process.env.DEMO_PUBLIC_HOSTS??'').split(',').map(h=>h.trim()).filter(Boolean);
+  // Em produção a configuração vem do ambiente do container; localmente, de .env.local.
+  try { loadEnvFile(resolve(root,'.env.local')); } catch { if(!publicHosts.length){console.error('Configuração privada indisponível.');process.exit(1);} }
+  const ai=aiConfig();
+  if (!ai.key) {console.error('AI_API_KEY não configurada.');process.exit(1);}
+  const folder=process.env.DEMO_DATA_DIR||resolve(root,'.local-demo');mkdirSync(folder,{recursive:true});
   const environment=process.argv.includes('--development') && process.env.NODE_ENV!=='production'?'development':process.env.NODE_ENV;
-  const server=createDemoServer({database:resolve(folder,'sessions.sqlite'),environment,enableDeveloper:process.env.PRISMA_DEVELOPER_MODE==='true'});
-  server.on('error',()=>{console.error('Não foi possível iniciar o backend local.');process.exit(1);});
-  server.listen(5187,'127.0.0.1',()=>console.log(`PRISMA backend local: http://127.0.0.1:5187 | ${MODEL}`));
+  const server=createDemoServer({database:resolve(folder,'sessions.sqlite'),environment,publicHosts,enableDeveloper:process.env.PRISMA_DEVELOPER_MODE==='true'});
+  server.on('error',()=>{console.error('Não foi possível iniciar o backend da demo.');process.exit(1);});
+  const host=publicHosts.length?'0.0.0.0':'127.0.0.1';
+  server.listen(5187,host,()=>console.log(`PRISMA backend: http://${host}:5187 | ${ai.baseUrl} | ${ai.model}${publicHosts.length?' | público: '+publicHosts.join(', '):''}`));
 }

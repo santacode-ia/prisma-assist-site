@@ -1,6 +1,21 @@
 # Demonstração local PRISMA ASSIST
 
-Requer Node.js 24 e a variável privada `GROQ_API_KEY` em `.env.local` na raiz. Nunca usar prefixo `VITE_` para a chave.
+Requer Node.js 24 e a configuração da IA em `.env.local` na raiz (modelo em `.env.demo.example`). Nunca usar prefixo `VITE_` para a chave.
+
+## Configuração da IA
+
+Qualquer API no formato Chat Completions da OpenAI (Groq, OpenAI, OpenRouter...), como o provedor `OPENAI_COMPATIBLE` do app:
+
+```text
+AI_BASE_URL=https://api.groq.com/openai/v1   # padrão
+AI_MODEL=openai/gpt-oss-20b                  # padrão
+AI_API_KEY=...                               # obrigatório (GROQ_API_KEY ainda é aceito)
+# AI_REASONING_EFFORT=low                    # padrão low para gpt-oss/gpt-5/o*; vazio desliga
+```
+
+## Produção
+
+`compose.yaml` sobe o serviço `demo-api` (`Dockerfile.demo-api`) ao lado do nginx do site, numa rede só do projeto; o nginx encaminha `/api/demo/` para ele. A configuração fica em `.env.demo` no clone do servidor (fora do git; o `deploy.sh` recusa o deploy sem ele). `DEMO_PUBLIC_HOSTS` ativa o modo público: aceita apenas Host/Origin `https://prismaassist.com` e `www`, identifica o visitante pelo IP que o Caddy põe no `X-Forwarded-For` (repassado pelo nginx como `X-Prisma-Client-Ip`), cookie `Secure` e modo desenvolvedor sempre desligado. O SQLite fica no volume `demo-data`. Os mesmos limites abaixo valem em produção.
 
 Executar em duas terminais, a partir da raiz:
 
@@ -11,7 +26,7 @@ npm run dev:api
 
 Frontend: http://127.0.0.1:5186/testar
 Backend: http://127.0.0.1:5187 (somente loopback, sem acesso direto do frontend ao Groq).
-Modelo fixo: `openai/gpt-oss-20b`; nenhuma ferramenta habilitada.
+Modelo configurável (padrão `openai/gpt-oss-20b`); nenhuma ferramenta habilitada.
 
 ## Modo desenvolvedor local
 
@@ -33,4 +48,4 @@ A escolha é persistida por sessão no SQLite, inclusive após recarregar/reinic
 
 ## Verificação
 
-`npm run test:demo` verifica limite, concorrência, reinício, isolamento de origem, erros e respostas inválidas com um provedor de teste controlado, sem consumir Groq. `npm run build` verifica TypeScript e bundle. A implementação real nunca substitui erros por respostas simuladas.
+`npm run test:demo` verifica limite, concorrência, reinício, isolamento de origem, erros e respostas inválidas com um provedor de teste controlado, sem consumir a API de IA. `npm run build` verifica TypeScript e bundle. A implementação real nunca substitui erros por respostas simuladas.

@@ -5,3 +5,6 @@ REFERENCE
 qa
 test-results
 playwright-report
+.env
+.env.*
+.local-demo
